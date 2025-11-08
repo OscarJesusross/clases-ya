@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clases ya - Clases y Mentorías Personalizadas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container" id="authContainer">
+            <div class="auth-box">
+                <h1 class="logo">Clases ya</h1>
+                <p class="subtitle">Conecta con los mejores profesores</p>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Iniciar Sesión</button>
+                    <button class="tab-btn" data-tab="register">Registrarse</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Nombre</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userType">Tipo de Usuario</label>
+                        <select id="userType" required>
+                            <option value="">Selecciona...</option>
+                            <option value="alumno">Estudiante</option>
+                            <option value="profesor">Profesor</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="profesorFields" style="display: none;">
+                        <label for="especialidad">Especialidad</label>
+                        <input type="text" id="especialidad" placeholder="Ej: Matemáticas, Programación...">
+                    </div>
+                    <div class="form-group" id="profesorFields2" style="display: none;">
+                        <label for="tarifaPorHora">Tarifa por Hora ($)</label>
+                        <input type="number" id="tarifaPorHora" min="0" placeholder="Ej: 20">
+                    </div>
+                    <div class="form-group" id="alumnoFields" style="display: none;">
+                        <label for="nivelEducativo">Nivel Educativo</label>
+                        <select id="nivelEducativo">
+                            <option value="">Selecciona...</option>
+                            <option value="primaria">Primaria</option>
+                            <option value="secundaria">Secundaria</option>
+                            <option value="universidad">Universidad</option>
+                            <option value="postgrado">Postgrado</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrarse</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Container (hidden by default) -->
+        <div id="dashboardContainer" class="dashboard-container" style="display: none;">
+            <header class="header">
+                <h1 class="logo">Clases ya</h1>
+                <div class="user-info">
+                    <span id="userName"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+                </div>
+            </header>
+
+            <!-- Student Dashboard -->
+            <div id="studentDashboard" class="dashboard">
+                <nav class="dashboard-nav">
+                    <button class="nav-btn active" data-view="buscar">Buscar Profesores</button>
+                    <button class="nav-btn" data-view="mis-clases">Mis Clases</button>
+                    <button class="nav-btn" data-view="historial">Historial</button>
+                </nav>
+
+                <!-- Buscar Profesores View -->
+                <div id="buscarView" class="view active">
+                    <h2>Buscar Profesores</h2>
+                    <div class="search-bar">
+                        <input type="text" id="searchProfesor" placeholder="Buscar por especialidad o nombre...">
+                        <button class="btn btn-primary" id="searchBtn">Buscar</button>
+                    </div>
+                    <div id="profesoresList" class="profesores-grid"></div>
+                </div>
+
+                <!-- Mis Clases View -->
+                <div id="mis-clasesView" class="view">
+                    <h2>Mis Clases Programadas</h2>
+                    <div id="misClasesList" class="clases-list"></div>
+                </div>
+
+                <!-- Historial View -->
+                <div id="historialView" class="view">
+                    <h2>Historial de Clases</h2>
+                    <div id="historialList" class="clases-list"></div>
+                </div>
+            </div>
+
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="dashboard">
+                <nav class="dashboard-nav">
+                    <button class="nav-btn active" data-view="clases">Mis Clases</button>
+                    <button class="nav-btn" data-view="evaluaciones">Evaluaciones</button>
+                    <button class="nav-btn" data-view="disponibilidad">Disponibilidad</button>
+                    <button class="nav-btn" data-view="estadisticas">Estadísticas</button>
+                </nav>
+
+                <!-- Clases View -->
+                <div id="clasesView" class="view active">
+                    <h2>Clases Programadas</h2>
+                    <div id="teacherClasesList" class="clases-list"></div>
+                </div>
+
+                <!-- Evaluaciones View -->
+                <div id="evaluacionesView" class="view">
+                    <h2>Evaluaciones Recibidas</h2>
+                    <div id="evaluacionesList" class="evaluaciones-list"></div>
+                </div>
+
+                <!-- Disponibilidad View -->
+                <div id="disponibilidadView" class="view">
+                    <h2>Mi Disponibilidad</h2>
+                    <div class="disponibilidad-container">
+                        <p>Selecciona los días y horarios en los que estás disponible para dar clases:</p>
+                        <form id="disponibilidadForm">
+                            <div class="dias-container">
+                                <label class="dia-checkbox">
+                                    <input type="checkbox" value="lunes" id="dia-lunes">
+                                    <span>Lunes</span>
+                                </label>
+                                <label class="dia-checkbox">
+                                    <input type="checkbox" value="martes" id="dia-martes">
+                                    <span>Martes</span>
+                                </label>
+                                <label class="dia-checkbox">
+                                    <input type="checkbox" value="miercoles" id="dia-miercoles">
+                                    <span>Miércoles</span>
+                                </label>
+                                <label class="dia-checkbox">
+                                    <input type="checkbox" value="jueves" id="dia-jueves">
+                                    <span>Jueves</span>
+                                </label>
+                                <label class="dia-checkbox">
+                                    <input type="checkbox" value="viernes" id="dia-viernes">
+                                    <span>Viernes</span>
+                                </label>
+                                <label class="dia-checkbox">
+                                    <input type="checkbox" value="sabado" id="dia-sabado">
+                                    <span>Sábado</span>
+                                </label>
+                                <label class="dia-checkbox">
+                                    <input type="checkbox" value="domingo" id="dia-domingo">
+                                    <span>Domingo</span>
+                                </label>
+                            </div>
+                            <div class="horarios-container" id="horariosContainer"></div>
+                            <button type="submit" class="btn btn-primary">Guardar Disponibilidad</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Estadísticas View -->
+                <div id="estadisticasView" class="view">
+                    <h2>Estadísticas</h2>
+                    <div id="estadisticasContent" class="stats-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agendar clase -->
+    <div id="agendarModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Agendar Clase</h2>
+            <div id="disponibilidadProfesorInfo" class="disponibilidad-info"></div>
+            <form id="agendarForm">
+                <div class="form-group">
+                    <label for="fechaClase">Fecha</label>
+                    <input type="date" id="fechaClase" required>
+                </div>
+                <div class="form-group">
+                    <label for="horaClase">Hora</label>
+                    <input type="time" id="horaClase" required>
+                </div>
+                <div class="form-group">
+                    <label for="duracionClase">Duración (horas)</label>
+                    <input type="number" id="duracionClase" min="0.5" max="4" step="0.5" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="esClasePrueba"> Clase de prueba
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para evaluar profesor (alumno) -->
+    <div id="evaluarModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Evaluar Profesor</h2>
+            <form id="evaluarForm">
+                <div class="form-group">
+                    <label>Calificación</label>
+                    <div class="star-rating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <input type="hidden" id="ratingValue" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="comentarioEvaluacion">Comentario</label>
+                    <textarea id="comentarioEvaluacion" rows="4" placeholder="Escribe tu comentario..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar Evaluación</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para evaluar alumno (profesor) -->
+    <div id="evaluarAlumnoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Evaluar Alumno</h2>
+            <form id="evaluarAlumnoForm">
+                <div class="form-group">
+                    <label>Calificación</label>
+                    <div class="star-rating-alumno">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <input type="hidden" id="ratingAlumnoValue" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="comentarioEvaluacionAlumno">Comentario</label>
+                    <textarea id="comentarioEvaluacionAlumno" rows="4" placeholder="Escribe tu comentario sobre el alumno..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar Evaluación</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para ver información del alumno -->
+    <div id="infoAlumnoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Información del Alumno</h2>
+            <div id="infoAlumnoContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal para cancelar clase con comentario -->
+    <div id="cancelarClaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Cancelar Clase</h2>
+            <p>Por favor, indica el motivo de la cancelación:</p>
+            <form id="cancelarClaseForm">
+                <div class="form-group">
+                    <label for="comentarioCancelacion">Motivo de cancelación</label>
+                    <textarea id="comentarioCancelacion" rows="4" placeholder="Ej: Problemas de disponibilidad, emergencia personal, etc..." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('cancelarClaseModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Confirmar Cancelación</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para detalles de clase -->
+    <div id="claseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="claseModalContent"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+
